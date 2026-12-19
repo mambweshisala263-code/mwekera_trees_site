@@ -1,0 +1,44 @@
+/* Hallmark · shared chrome for every page: skip link, buttons, links, the top bar, page-to-page motion. Colours and faces come from tokens only. */
+
+:root { --nav-h: 64px; }
+html { scrollbar-gutter: stable; scroll-behavior: smooth; }
+
+/* Smooth page-to-page navigation where the browser supports it; the top bar stays put while the page fades. */
+@view-transition { navigation: auto; }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: var(--dur-short); animation-timing-function: var(--ease-out); }
+.nav { view-transition-name: site-nav; }
+@media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } html { scroll-behavior: auto; } }
+
+/* ---------- shared ---------- */
+.skip { position: absolute; left: var(--space-md); top: -100px; z-index: var(--z-modal); padding: var(--space-sm) var(--space-md); background: var(--color-ink); color: var(--color-paper); border-radius: var(--radius-card); }
+.skip:focus-visible { top: var(--space-md); }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: var(--space-sm) var(--space-lg); border-radius: var(--radius-pill); border: var(--rule-hair) solid var(--color-rule-2); background: transparent; color: var(--color-ink); font-weight: 500; font-size: 1rem; line-height: 1.2; text-decoration: none; transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out); }
+.btn:hover { background-color: var(--tint-moss); border-color: var(--color-accent); }
+.btn:active { background-color: var(--tint-moss); transform: translateY(1px); }
+.btn:disabled { opacity: 0.45; cursor: not-allowed; }
+.btn--primary { background: var(--color-accent); border-color: var(--color-accent); color: var(--color-accent-ink); }
+.btn--primary:hover { background-color: color-mix(in oklab, var(--color-accent) 86%, var(--color-ink)); border-color: color-mix(in oklab, var(--color-accent) 86%, var(--color-ink)); }
+.btn--primary:active { background-color: color-mix(in oklab, var(--color-accent) 72%, var(--color-ink)); border-color: color-mix(in oklab, var(--color-accent) 72%, var(--color-ink)); }
+.textlink:active, .card:active h3 { text-decoration-color: var(--color-ink); }
+
+.textlink { display: inline-block; font-weight: 500; text-decoration: underline; text-decoration-color: var(--color-rule-2); text-underline-offset: 0.22em; transition: text-decoration-color var(--dur-short) var(--ease-out); }
+.textlink:hover { text-decoration-color: var(--color-accent); }
+
+.cap { font: 400 var(--text-sm)/1.4 var(--font-outlier); color: var(--color-muted); }
+.sci { font-style: italic; }
+
+/* ---------- nav ---------- */
+.nav { border-bottom: var(--rule-hair) solid var(--color-rule); }
+.nav__bar { display: flex; align-items: center; justify-content: space-between; gap: var(--space-lg); min-height: var(--nav-h); }
+.wordmark { font: var(--display-weight) 1.25rem/1.1 var(--font-display); letter-spacing: var(--tracking-display); text-decoration: none; color: var(--color-ink); }
+.nav__links { display: flex; align-items: center; gap: var(--space-xl); font-size: 0.875rem; font-weight: 500; }
+.nav__links a:not(.btn) { text-decoration: none; padding-block: var(--space-sm); }
+.nav__links a:not(.btn):hover { text-decoration: underline; text-decoration-color: var(--color-accent); text-underline-offset: 0.22em; }
+.nav__links .btn { min-height: 40px; font-size: 0.875rem; }
+
+
+@media (max-width: 40rem) {
+  .wordmark { font-size: 1.0625rem; max-width: 15ch; }
+  .nav__links { gap: var(--space-md); }
+}
